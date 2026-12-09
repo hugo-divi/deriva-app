@@ -259,9 +259,16 @@
   .entry img{max-width:100%;max-height:340px;border-radius:12px;border:1px solid var(--line);display:block;align-self:flex-start;}
   .etags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
   .pill{font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid var(--line-2);color:var(--muted);line-height:1.4;}
+  .pill svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px;}
   .pill.idea{color:var(--amber);border-color:var(--amber-dim);background:var(--amber-soft);}
   .pill.proj{color:var(--moss);border-color:rgba(127,169,141,.4);}
   .ganas{font-size:.85rem;color:var(--faint);}
+  .eq{font-size:.93rem;color:var(--faint);line-height:1.45;margin-top:-3px;}
+  .pill.used{color:var(--moss);border-color:rgba(127,169,141,.4);}
+  button.pill{cursor:pointer;}
+  button.pill:hover{color:var(--ink);border-color:var(--muted);}
+  .thx{display:flex;flex-direction:column;gap:2px;}
+  .more{align-self:center;margin-top:16px;}
   .play{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:1px solid var(--line-2);background:var(--surface-2);border-radius:999px;padding:8px 15px;font-weight:600;font-size:.92rem;}
   .ex-edit{width:100%;min-height:130px;}
   .empty{border:1px dashed var(--line-2);border-radius:18px;padding:40px 24px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:8px;}
@@ -669,7 +676,7 @@ function minutesFor(n){
   return 22;
 }
 
-const APP_VERSION = "v17";
+const APP_VERSION = "v18";
 const ICON = {"sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4\"/>", "pencil": "<path d=\"M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z\"/><path d=\"m14.5 7.5 3 3\"/>", "notebook": "<path d=\"M6 3.5h11a2 2 0 0 1 2 2v15H7.5A2.5 2.5 0 0 1 5 18V4.5a1 1 0 0 1 1-1z\"/><path d=\"M5 18a2.5 2.5 0 0 1 2.5-2.5H19M9 8h6\"/>", "sliders": "<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>", "chev": "<path d=\"m9 6 6 6-6 6\"/>", "back": "<path d=\"m15 6-6 6 6 6\"/>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21\"/>", "camera": "<path d=\"M4 8h3l1.5-2h7L17 8h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.2\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m16 16 4 4\"/>", "user": "<circle cx=\"12\" cy=\"8.5\" r=\"3.5\"/><path d=\"M5 20a7 7 0 0 1 14 0\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>", "home": "<path d=\"M4 11 12 4l8 7\"/><path d=\"M6 9.5V20h12V9.5\"/>", "pin": "<path d=\"M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.3\"/>", "bell": "<path d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z\"/><path d=\"M10 21h4\"/>", "download": "<path d=\"M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14\"/>", "upload": "<path d=\"M12 15V4M7.5 8.5 12 4l4.5 4.5M5 20h14\"/>", "doc": "<path d=\"M6.5 3.5h8l4 4v13h-12z\"/><path d=\"M14 3.5v4.5h4.5M9.5 13h5M9.5 16.5h5\"/>", "zap": "<path d=\"M13 3 5.5 13.5H11L10 21l7.5-10.5H12z\"/>", "book": "<path d=\"M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z\"/><path d=\"M12 6.5v13.5\"/>", "send": "<path d=\"M20.5 3.5 3.5 10.5l7 3 3 7z\"/><path d=\"m10.5 13.5 4-4\"/>", "pause": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M10 9v6M14 9v6\"/>", "bulb": "<path d=\"M9.5 17.5h5M10.5 20.5h3M12 3.5a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3.5z\"/>", "list": "<path d=\"M9 6.5h11M9 12h11M9 17.5h11\"/><circle cx=\"4.8\" cy=\"6.5\" r=\".9\"/><circle cx=\"4.8\" cy=\"12\" r=\".9\"/><circle cx=\"4.8\" cy=\"17.5\" r=\".9\"/>", "calendar": "<rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14.5\" rx=\"2\"/><path d=\"M4 10h16M8.5 3.5v4M15.5 3.5v4\"/>", "shuffle": "<path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3\"/><path d=\"M19.5 4.5v4.5H15\"/>", "check": "<path d=\"m5 12.5 4.5 4.5L19 7.5\"/>", "dots": "<circle cx=\"5.5\" cy=\"12\" r=\"1.2\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\"/><circle cx=\"18.5\" cy=\"12\" r=\"1.2\"/>", "share": "<path d=\"M12 15V4M8 8l4-4 4 4M6 12v8h12v-8\"/>", "image": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"14\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"1.8\"/><path d=\"m20.5 16-5-5-8.5 8\"/>", "trash": "<path d=\"M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13\"/>", "plus": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4\"/><path d=\"M12 8.5v7M8.5 12h7\"/>", "down": "<path d=\"m7 10 5 5 5-5\"/>", "folder": "<path d=\"M3.5 6.5h6l2 2h9v10.5h-17z\"/>"};
 function ic(n){ return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>'; }
 function cap(t){ return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
@@ -912,7 +919,7 @@ function playChime(){
   }catch(e){}
 }
 
-function seedPool(){ return S.entries.filter(e => e.idea && e.text && Date.now() - e.ts > 2 * 86400000); }
+function seedPool(){ return S.entries.filter(e => e.idea && !e.used && e.text && Date.now() - e.ts > 2 * 86400000); }
 function pickSeed(){
   const old = seedPool();
   if(!old.length) return null;
@@ -969,14 +976,16 @@ function render(){
     const said = e.text ? '<blockquote>' + esc(trim(e.text)) + '</blockquote>'
                : e.hasAudio ? '<p>Lo dejaste en una nota de voz.</p>'
                : '<p>No vino nada, y también vale: lo que cuenta es haber parado.</p>';
+    const q = questionFor(e);
     h += '<div class="done"><span class="mk">' + ic("check") + 'Hecho por hoy</span>' +
-         '<h1>' + esc(e.title) + '</h1>' + said +
+         '<h1>' + esc(e.title) + '</h1>' + (q && (e.text || e.hasAudio) ? '<p class="eq" style="margin-top:0;">' + esc(q) + '</p>' : '') + said +
          '<p>Mañana, otra distinta.</p></div>' +
          (practiceEntries().length === 1
            ? '<div class="nudge"><span class="flabel">Tu primera</span><span>Deriva no te va a avisar nunca. Si quieres que la práctica te encuentre cada día a una hora, ponte tú un recordatorio: son dos minutos.</span>' +
              '<button class="nb-btn" id="firstHelp">' + ic("zap") + 'Cómo ponerlo</button></div>'
            : '') +
-         '<div class="actions"><button class="btn ghost" id="goNb">Abrir el cuaderno</button></div>';
+         '<div class="actions"><button class="btn ghost" id="goNb">Abrir el cuaderno</button>' +
+         '<button class="btn quiet" id="goRs">Ver tu semana</button></div>';
   } else {
     const mins = todayMins();
     h += '<p class="dateline">Práctica ' + n + '</p>' +
@@ -1007,6 +1016,7 @@ function render(){
 
   const on = (id, fn) => { const b = document.getElementById(id); if(b) b.onclick = fn; };
   on("goNb", () => go("notebook"));
+  on("goRs", () => openReview("week"));
   on("firstHelp", () => go("help"));
   on("againBtn", () => startPractice());
   on("shareApp", () => { const k = done ? PRACTICES.findIndex(q => q.t === practiceEntries()[0].title) : -1; if(k >= 0) sharePractice(k); else shareApp(); });
@@ -1131,6 +1141,8 @@ function renderNotebook(){
     renderNotebook();
   });
 
+  S.th = {};
+  S.entries.forEach(e => { if(e.from) S.th[e.from] = (S.th[e.from] || 0) + 1; });
   const filtered = S.onlyIdeas || !!S.proj;
   const base = S.entries.filter(e => (!S.onlyIdeas || e.idea) && (!S.proj || e.project === S.proj));
   const visibleEntries = query
@@ -1163,6 +1175,10 @@ function renderNotebook(){
     }
   }
 
+  if(S.onlyIdeas) visibleEntries.sort((a, b) => (a.used ? 1 : 0) - (b.used ? 1 : 0) || b.ts - a.ts);
+  const key = [query, S.onlyIdeas, S.proj].join("|");
+  if(S.nbKey !== key){ S.nbKey = key; S.nbLimit = 40; }
+  const shown = visibleEntries.slice(0, S.nbLimit || 40);
   if(!visibleEntries.length){
     html +=
       '<div class="empty">' +
@@ -1172,15 +1188,19 @@ function renderNotebook(){
       '</div>';
   } else {
     let month = "";
-    visibleEntries.forEach((e, k) => {
+    shown.forEach((e, k) => {
       const m = new Date(e.ts).toLocaleDateString("es-ES", { month:"long", year:"numeric" });
       if(m !== month){ html += (month ? '</div>' : '') + '<p class="month">' + m + '</p><div class="entries">'; month = m; }
       html += entryHTML(e);
       if(k === 2 && insights){ html += insights; insights = ""; }
     });
     html += '</div>' + insights;
+    if(visibleEntries.length > shown.length)
+      html += '<div class="actions"><button class="btn ghost more" id="nbMore">Ver más antiguas · quedan ' + (visibleEntries.length - shown.length) + '</button></div>';
   }
   body.innerHTML = html;
+  const more = document.getElementById("nbMore");
+  if(more) more.onclick = () => { S.nbLimit = (S.nbLimit || 40) + 40; renderNotebook(); };
   const again = document.getElementById("pairAgain");
   if(again) again.onclick = renderNotebook;
 }
@@ -1193,22 +1213,49 @@ function entryHTML(e){
   const content = editing ? editHTML(e)
     : e.text ? '<p class="ex">' + esc(e.text) + '</p>'
     : e.hasAudio || e.photo ? '' : '<p class="ex none">No vino nada, y también vale.</p>';
-  const tags = (e.idea ? '<span class="pill idea">Idea</span>' : '') + (e.project ? '<span class="pill proj">' + esc(e.project) + '</span>' : '') +
+  const turns = (S.th || {})[e.id] || 0;
+  const tags = (e.idea ? (e.used ? '<span class="pill used">Idea usada</span>' : '<span class="pill idea">Idea</span>') : '') +
+               (e.project ? '<span class="pill proj">' + esc(e.project) + '</span>' : '') +
+               (turns ? '<button class="pill" onclick="threadSheet(\'' + e.id + '\')">' + ic("bulb") + (turns === 1 ? 'Una vuelta más' : turns + ' vueltas más') + '</button>' : '') +
+               (e.from && S.entries.some(x => x.id === e.from) ? '<button class="pill" onclick="threadSheet(\'' + e.from + '\')">Ver la idea</button>' : '') +
                (e.ganas0 && e.ganas1 ? '<span class="ganas">Ganas de móvil: ' + ganasTxt(e) + '</span>' : '');
   return '<article class="entry">' +
     '<div class="emeta"><span>' + fmt(e.ts) + ' · ' + esc(kindLabel(e)) + '</span>' +
       (editing ? '' : '<button class="dots" aria-label="Opciones de la nota" onclick="entrySheet(\'' + e.id + '\')">' + ic("dots") + '</button>') + '</div>' +
     (e.kind === "nota" ? '' : '<h3 class="et">' + esc(e.title) + '</h3>') +
+    (e.kind === "practica" && questionFor(e) && !editing ? '<p class="eq">' + esc(questionFor(e)) + '</p>' : '') +
     content +
     (e.photo ? '<img src="' + e.photo + '" alt="Foto de la nota" onclick="viewPhoto(this.src)">' : '') +
     (e.hasAudio ? '<button class="play" data-label="▶︎ Escuchar · ' + fmtDur(e.audioDur || 0) + '" onclick="playVoice(\'' + e.id + '\', this)">▶︎ Escuchar · ' + fmtDur(e.audioDur || 0) + '</button>' : '') +
     (tags ? '<div class="etags">' + tags + '</div>' : '') +
   '</article>';
 }
+/* Una idea y las veces que has vuelto a ella, de seguido */
+window.threadSheet = function(id){
+  const root = S.entries.find(x => x.id === id); if(!root) return;
+  const turns = S.entries.filter(x => x.from === id).sort((a, b) => a.ts - b.ts);
+  openSheet('<span class="cat">Una idea tuya · ' + fmt(root.ts) + (root.project ? ' · ' + esc(root.project) : '') + '</span>' +
+    '<p class="seedtxt">' + esc(root.text || "") + '</p>' +
+    turns.map(t => '<div class="rv"><span class="rd">Vuelta del ' + fmt(t.ts) + '</span><p class="rx">' + (t.text ? esc(t.text) : t.hasAudio ? '(nota de voz)' : '(no vino nada)') + '</p></div>').join("") +
+    (root.used ? '' : '<button class="btn solid" id="thGo">Darle otros 10 minutos</button>') +
+    '<button class="btn quiet" id="thUsed">' + (root.used ? 'Volver a tenerla pendiente' : 'Ya la he usado') + '</button>', b => {
+      const go = b.querySelector("#thGo"); if(go) go.onclick = () => { closeSheet(); startSeed(root); };
+      b.querySelector("#thUsed").onclick = () => { closeSheet(); toggleUsed(id); };
+    });
+};
+/* Una idea usada sigue en el cuaderno, pero deja de salir para «darle vueltas» */
+window.toggleUsed = function(id){
+  const e = S.entries.find(x => x.id === id); if(!e) return;
+  if(e.used) delete e.used; else { e.used = Date.now(); e.idea = true; }
+  writeLocal(S.entries); renderNotebook(); render();
+  toast(e.used ? "Marcada como usada" : "Vuelve a estar pendiente");
+};
 window.entrySheet = function(id){
   const e = S.entries.find(x => x.id === id); if(!e) return;
   const acts = [["edit", "pencil", e.text ? "Editar el texto" : "Añadir texto"], ["idea", "bulb", e.idea ? "Ya no es una idea" : "Marcar como idea"]];
-  if(e.idea && e.text) acts.unshift(["seed", "clock", "Darle 10 minutos a esta idea"]);
+  if(e.from && S.entries.some(x => x.id === e.from)) acts.unshift(["thread", "bulb", "Ver la idea y sus vueltas"]);
+  if(e.idea && e.text && !e.used) acts.unshift(["seed", "clock", "Darle 10 minutos a esta idea"]);
+  if(e.idea) acts.splice(acts.findIndex(a => a[0] === "idea") + 1, 0, ["used", "check", e.used ? "Volver a tenerla pendiente" : "Ya la he usado"]);
   if(e.text) acts.push(["share", "share", "Compartir el texto"], ["card", "image", "Hacer una imagen para compartir"]);
   acts.push(["del", "trash", "Borrar la nota"]);
   openSheet(
@@ -1220,8 +1267,10 @@ window.entrySheet = function(id){
       b.querySelectorAll("[data-a]").forEach(x => x.onclick = () => {
         const a = x.dataset.a; closeSheet();
         if(a === "seed") startSeed(e);
+        else if(a === "thread") setTimeout(() => threadSheet(e.from), 240);
         else if(a === "edit") editEntry(id);
         else if(a === "idea") toggleIdea(id);
+        else if(a === "used") toggleUsed(id);
         else if(a === "share") shareEntry(id);
         else if(a === "card") setTimeout(() => cardSheet(id), 240);
         else if(a === "del") delEntry(id);
@@ -2041,7 +2090,7 @@ function renderResumen(){
   }
   const stops = list.filter(e => e.kind === "practica" || e.kind === "pausa");
   const notes = list.filter(e => e.kind === "nota");
-  const ideas = list.filter(e => e.idea && (e.text || e.photo));
+  const ideas = list.filter(e => e.idea && !e.used && (e.text || e.photo));
   const mins = stops.every(e => e.mins) ? stops.reduce((t, e) => t + e.mins, 0) : 0;
   const did = [];
   if(stops.length) did.push('has parado <em>' + plural(stops.length, "vez", "veces") + '</em>');
@@ -2049,8 +2098,10 @@ function renderResumen(){
   let h = '<p class="rshero">' + when + ' ' + did.join(" y ") + '.</p>';
   const bits = [];
   if(mins) bits.push(plural(mins, "minuto", "minutos") + " sin el móvil");
-  if(ideas.length) bits.push(ideas.length === 1 ? "una de tus notas es una idea" : ideas.length + " de tus notas son ideas");
-  if(bits.length) h += '<p class="rsnote">' + cap(bits.join(", y ")) + '.</p>';
+  if(ideas.length) bits.push(ideas.length === 1 ? "tienes una idea pendiente" : "tienes " + ideas.length + " ideas pendientes");
+  const usedN = list.filter(e => e.used).length;
+  if(usedN) bits.push(usedN === 1 ? "una ya la has usado" : usedN + " ya las has usado");
+  if(bits.length) h += '<p class="rsnote">' + cap(bits.length > 1 ? bits.slice(0, -1).join(", ") + " y " + bits[bits.length - 1] : bits[0]) + '.</p>';
 
   const words = topWords(list.filter(e => e.text));
   if(words.length){
