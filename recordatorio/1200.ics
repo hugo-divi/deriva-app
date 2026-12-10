@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Deriva//Recordatorio//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Deriva
+BEGIN:VEVENT
+UID:deriva-diario-1200@hugo-divi.github.io
+DTSTAMP:20261210T000000Z
+DTSTART:20261211T120000
+DTEND:20261211T121000
+RRULE:FREQ=DAILY
+SUMMARY:Deriva · diez minutos sin el móvil
+DESCRIPTION:La práctica de hoy te espera en Deriva: https://hugo-divi.github.io/deriva-app/
+URL:https://hugo-divi.github.io/deriva-app/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deriva · la práctica de hoy
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
