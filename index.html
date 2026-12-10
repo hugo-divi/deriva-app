@@ -153,6 +153,8 @@
   .times{display:flex;flex-direction:column;gap:12px;margin:4px 0 6px;max-height:42vh;overflow:auto;}
   .times .yday{margin:0;}
   .times .yday p{-webkit-line-clamp:unset;display:block;white-space:pre-wrap;}
+  .oldone{display:flex;flex-direction:column;gap:8px;text-align:left;width:100%;margin-top:14px;}
+  .oldone .rsquote{display:block;}
   .yday{border-left:2px solid var(--line-2);padding:2px 0 2px 12px;margin:0 0 16px;display:flex;flex-direction:column;gap:3px;}
   .yday .flabel{color:var(--faint);}
   .yday p{font-size:.95rem;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;}
@@ -527,6 +529,7 @@
     <div id="rsBody"></div>
     <div id="rvList" hidden></div>
     <div class="stack" id="rvAsk" style="margin-top:26px;">
+      <div class="yday" id="rvPrev" hidden><span class="flabel"></span><p></p></div>
       <p class="rvq">¿Qué se repite? ¿Qué te llevas a la semana que viene?</p>
       <textarea id="rvText" placeholder="Una frase basta."></textarea>
       <button class="btn solid" id="rvSave">Guardar el repaso</button>
@@ -701,7 +704,7 @@ function minutesFor(n){
   return 22;
 }
 
-const APP_VERSION = "v25";
+const APP_VERSION = "v26";
 const ICON = {"sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4\"/>", "pencil": "<path d=\"M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z\"/><path d=\"m14.5 7.5 3 3\"/>", "notebook": "<path d=\"M6 3.5h11a2 2 0 0 1 2 2v15H7.5A2.5 2.5 0 0 1 5 18V4.5a1 1 0 0 1 1-1z\"/><path d=\"M5 18a2.5 2.5 0 0 1 2.5-2.5H19M9 8h6\"/>", "sliders": "<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>", "chev": "<path d=\"m9 6 6 6-6 6\"/>", "back": "<path d=\"m15 6-6 6 6 6\"/>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21\"/>", "camera": "<path d=\"M4 8h3l1.5-2h7L17 8h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.2\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m16 16 4 4\"/>", "user": "<circle cx=\"12\" cy=\"8.5\" r=\"3.5\"/><path d=\"M5 20a7 7 0 0 1 14 0\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>", "home": "<path d=\"M4 11 12 4l8 7\"/><path d=\"M6 9.5V20h12V9.5\"/>", "pin": "<path d=\"M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.3\"/>", "bell": "<path d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z\"/><path d=\"M10 21h4\"/>", "download": "<path d=\"M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14\"/>", "upload": "<path d=\"M12 15V4M7.5 8.5 12 4l4.5 4.5M5 20h14\"/>", "doc": "<path d=\"M6.5 3.5h8l4 4v13h-12z\"/><path d=\"M14 3.5v4.5h4.5M9.5 13h5M9.5 16.5h5\"/>", "zap": "<path d=\"M13 3 5.5 13.5H11L10 21l7.5-10.5H12z\"/>", "book": "<path d=\"M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z\"/><path d=\"M12 6.5v13.5\"/>", "send": "<path d=\"M20.5 3.5 3.5 10.5l7 3 3 7z\"/><path d=\"m10.5 13.5 4-4\"/>", "pause": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M10 9v6M14 9v6\"/>", "bulb": "<path d=\"M9.5 17.5h5M10.5 20.5h3M12 3.5a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3.5z\"/>", "list": "<path d=\"M9 6.5h11M9 12h11M9 17.5h11\"/><circle cx=\"4.8\" cy=\"6.5\" r=\".9\"/><circle cx=\"4.8\" cy=\"12\" r=\".9\"/><circle cx=\"4.8\" cy=\"17.5\" r=\".9\"/>", "calendar": "<rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14.5\" rx=\"2\"/><path d=\"M4 10h16M8.5 3.5v4M15.5 3.5v4\"/>", "shuffle": "<path d=\"M19.5 12a7.5 7.5 0 1 1-2.2-5.3\"/><path d=\"M19.5 4.5v4.5H15\"/>", "check": "<path d=\"m5 12.5 4.5 4.5L19 7.5\"/>", "dots": "<circle cx=\"5.5\" cy=\"12\" r=\"1.2\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\"/><circle cx=\"18.5\" cy=\"12\" r=\"1.2\"/>", "share": "<path d=\"M12 15V4M8 8l4-4 4 4M6 12v8h12v-8\"/>", "image": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"14\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"1.8\"/><path d=\"m20.5 16-5-5-8.5 8\"/>", "trash": "<path d=\"M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13\"/>", "plus": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4\"/><path d=\"M12 8.5v7M8.5 12h7\"/>", "down": "<path d=\"m7 10 5 5 5-5\"/>", "bookmark": "<path d=\"M7 3.5h10v17l-5-3.8-5 3.8z\"/>", "folder": "<path d=\"M3.5 6.5h6l2 2h9v10.5h-17z\"/>"};
 function ic(n){ return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>'; }
 function cap(t){ return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
@@ -840,6 +843,7 @@ function onDay(ts, key){
   const [y, m, d] = key.split("-").map(Number), t = new Date(ts);
   return new Date(y, m - 1, d, t.getHours(), t.getMinutes(), t.getSeconds()).getTime();
 }
+function fold(t){ return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
 function sortEntries(){ S.entries.sort((a, b) => b.ts - a.ts); }
 function persist(entry){
   S.entries.unshift(entry);
@@ -1097,7 +1101,13 @@ function render(){
          '<h1>' + esc(e.title) + '</h1>' + (q && (e.text || e.hasAudio) ? '<p class="eq" style="margin-top:0;">' + esc(q) + '</p>' : '') + said +
          (prev ? '<div class="yday" style="margin:2px 0 0;"><span class="flabel">La otra vez · ' + fmt(prev.ts) + '</span><p>' + esc(prev.text) + '</p></div>' : '') +
          '<div class="row2"><button class="nb-btn" id="doneAdd">' + ic("pencil") + (e.text ? 'Añadir algo' : 'Escribir algo') + '</button></div>' +
-         '<p>Mañana, otra distinta.</p></div>' +
+         '<p>Mañana, otra distinta.</p></div>' + (() => {
+           const old = S.entries.filter(x => x.ts < Date.now() - 14 * 86400000 && x.text && x.text.length > 20 && x.kind !== "repaso" && x.title !== e.title);
+           if(!old.length) return '';
+           const o = old[(dayNum() * 31) % old.length];
+           return '<button class="rsbox oldone" id="oldOne" data-k="' + dayKey(o.ts) + '"><span class="flabel">De antes · ' + esc(cap(daysAgo(o.ts))) + ', en «' + esc(o.title) + '»</span>' +
+                  '<span class="rsquote">' + esc(trim(o.text)) + '</span></button>';
+         })() +
          (practiceEntries().length <= 3 && !reminderSet() && !dismissed("reminder")
            ? '<div class="nudge"><span class="flabel">' + (practiceEntries().length === 1 ? 'Tu primera' : 'Para mañana') + '</span><span>Deriva no te va a avisar nunca. Si quieres que la práctica te encuentre cada día a una hora, déjate un aviso en tu calendario: es un toque.</span>' +
              '<div class="row2"><button class="nb-btn" id="firstHelp">' + ic("calendar") + 'Elegir la hora</button><button class="nb-btn" id="rmNo">Ahora no</button></div></div>'
@@ -1146,6 +1156,7 @@ function render(){
   on("goNb", () => go("notebook"));
   on("goRs", () => openReview("week"));
   on("firstHelp", reminderSheet);
+  on("oldOne", ev => { S.day = ev.currentTarget.dataset.k; S.onlyIdeas = false; S.proj = ""; document.getElementById("nbSearch").value = ""; go("notebook"); renderNotebook(); window.scrollTo(0, 0); });
   if(done) on("doneAdd", () => { S.onlyIdeas = false; S.proj = ""; S.day = ""; document.getElementById("nbSearch").value = ""; go("notebook"); editEntry(practiceEntries()[0].id); setTimeout(() => { const t = document.getElementById("nbEdit"); if(t) t.scrollIntoView({ block:"center" }); }, 80); });
   on("rmNo", () => { dismiss("reminder"); render(); });
   on("againBtn", () => startPractice());
@@ -1316,7 +1327,7 @@ function renderNotebook(){
   document.getElementById("btnCal2").hidden = !count;
   document.getElementById("nbSearchBox").hidden = count < 3;
 
-  const query = (document.getElementById("nbSearch")?.value || "").toLowerCase().trim();
+  const query = fold(document.getElementById("nbSearch")?.value || "").trim();
   const projs = allProjects();
   if(S.proj && projs.indexOf(S.proj) < 0) S.proj = "";
   const chips = document.getElementById("nbChips");
@@ -1339,7 +1350,7 @@ function renderNotebook(){
   const filtered = S.onlyIdeas || !!S.proj || !!S.day;
   const base = S.entries.filter(e => (!S.onlyIdeas || e.idea) && (!S.proj || e.project === S.proj) && (!S.day || dayKey(e.ts) === S.day));
   const visibleEntries = query
-    ? base.filter(e => (e.title || "").toLowerCase().includes(query) || (e.text || "").toLowerCase().includes(query) || (e.project || "").toLowerCase().includes(query))
+    ? base.filter(e => fold(e.title).includes(query) || fold(e.text).includes(query) || fold(e.project).includes(query) || fold(questionFor(e)).includes(query))
     : base;
 
   let html = "", insights = "";
@@ -2348,6 +2359,10 @@ function renderResumen(){
   const list = periodEntries(per), host = document.getElementById("rsBody");
   const when = { week:"En estos siete días", month:"En estos treinta días", all:"Desde que empezaste" }[per];
   document.getElementById("rvAsk").hidden = per !== "week" || !weekEntries().length;
+  const lastRv = S.entries.find(e => e.kind === "repaso" && e.text);
+  const rvPrev = document.getElementById("rvPrev");
+  rvPrev.hidden = !lastRv;
+  if(lastRv){ rvPrev.querySelector(".flabel").textContent = "La última vez te llevabas · " + fmt(lastRv.ts); rvPrev.querySelector("p").textContent = lastRv.text; }
   document.getElementById("rvText").value = "";
   if(!list.length){
     host.innerHTML = '<div class="empty" style="margin-top:22px;"><span class="eh">Aquí todavía no hay nada</span><p>' +
