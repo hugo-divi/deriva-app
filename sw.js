@@ -2,7 +2,7 @@
    Deriva · Service Worker
    Caché fuera de línea para app-mvp.html y fuentes
    ============================================================ */
-const CACHE_NAME = "deriva-cache-v24";
+const CACHE_NAME = "deriva-cache-v25";
 const ASSETS_TO_CACHE = [
   "./index.html",
   "./ensayo.html",
